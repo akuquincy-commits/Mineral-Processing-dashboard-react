@@ -1,16 +1,43 @@
-# React + Vite
+# Mineral Processing Plant Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React dashboard for monitoring a mineral processing circuit (crushing → grinding → flotation → concentrate). It shows the plant's key numbers and how they change over time.
 
-Currently, two official plugins are available:
+This is the front end of a digital twin I'm building. The data is currently sample data; the next step is to drive it with a Python process model.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it shows
+- **Live KPIs:** throughput (t/h), recovery (%), head grade, tailings grade, reagent consumption, power use, pH
+- **Change since last reading** for each KPI
+- **Process flow:** status of each stage of the circuit
+- **History charts** of throughput, recovery and grades (Chart.js)
 
-## React Compiler
+## How it works
+```
+plantData.json  →  Express API (plant-dashboard-backend/server.js)  →  React front end (axios + Chart.js)
+```
+API routes: `/api/plant`, `/api/plant/current`, `/api/plant/history`, `/api/plant/stages`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
+```bash
+# 1. Backend (port 5000)
+cd plant-dashboard-backend
+npm install
+node server.js
 
-## Expanding the ESLint configuration
+# 2. Front end
+cd ..
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Limitations (honest status)
+- Data comes from a static JSON file, not a real plant or a process model.
+- The "AI Recommendation" card is a placeholder.
+
+## Roadmap
+1. Python process model of a grinding/leach circuit generating realistic data
+2. ML model predicting recovery from operating conditions
+3. FastAPI backend replacing the Express mock
+4. 3D view of the plant (Blender → glTF → three.js)
+
+## Tech
+React 19 · Vite · Chart.js · axios · Express · lucide-react
